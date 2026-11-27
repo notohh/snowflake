@@ -37,7 +37,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    low-latency-layer.url = "github:NixOS/nixpkgs/pull/523475/head";
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -55,7 +54,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
-      url = "github:noctalia-dev/noctalia-shell/legacy-v4";
+      url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri-package = {
@@ -85,8 +84,6 @@
     stylix.url = "github:nix-community/stylix";
     awakened-poe-flake.url = "git+https://git.flake.sh/notohh/awakened-poe-flake";
     awww.url = "git+https://codeberg.org/LGFae/awww";
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-    xwayland-satellite.url = "github:Supreeeme/xwayland-satellite";
   };
 }
