@@ -13,12 +13,6 @@
       inputs.nur.overlays.default
       inputs.copyparty.overlays.default
       inputs.niri.overlays.niri
-      inputs.nix-cachyos-kernel.overlays.default
-      (_: prev: {
-        inherit (inputs.low-latency-layer.legacyPackages.${prev.system})
-          low_latency_layer
-          ;
-      })
     ];
     config = {
       allowUnfree = true;
@@ -56,7 +50,6 @@
         "https://prismlauncher.cachix.org"
         "https://yazi.cachix.org"
         "https://helix.cachix.org"
-        "https://attic.xuyh0120.win/lantian"
         "https://niri.cachix.org"
         "https://nyx-cache.chaotic.cx/"
       ];
@@ -69,7 +62,6 @@
         "prismlauncher.cachix.org-1:9/n/FGyABA2jLUVfY+DEp4hKds/rwO+SCOtbOkDzd+c="
         "yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k="
         "helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
-        "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
         "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
         "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
       ];
