@@ -50,19 +50,6 @@
           Persistent = true;
         };
       };
-      osu = {
-        user = "root";
-        paths = [ "/home/*/osu!" ];
-        pruneOpts = [ "--keep-last=2" ];
-        initialize = true;
-        repository = "/nas/osu-backups";
-        passwordFile = config.sops.secrets.restic-osu.path;
-        timerConfig = {
-          OnCalendar = "weekly";
-          RandomizedDelaySec = "30m";
-          Persistent = true;
-        };
-      };
     };
   };
 }

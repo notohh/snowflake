@@ -24,19 +24,29 @@
     lact.enable = true;
     pcscd.enable = true;
     flatpak.enable = true;
-    scx = {
+    scx-loader = {
       enable = true;
       package = pkgs.scx.rustscheds;
-      scheduler = "scx_lavd";
-      extraArgs = [ "--performance" ];
+      config = {
+        default_sched = "scx_lavd";
+        default_mode = "gaming_mode";
+        scheds = {
+          scx_lavd = {
+            gaming_mode = [ "--performance" ];
+          };
+        };
+      };
     };
     avahi = {
       enable = true;
       nssmdns4 = true;
-      publish = {
-        enable = true;
-        userServices = true;
-        domain = true;
+      settings = {
+        publish = {
+          disable-publishing = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+          publish-domain = true;
+        };
       };
     };
     pipewire = {
@@ -115,6 +125,7 @@
     libvirt
     qemu_kvm
     zulu
+    nixfmt
   ];
   system = {
     autoUpgrade.enable = false;

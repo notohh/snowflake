@@ -24,10 +24,9 @@
       inherit (inputs.awakened-poe-flake.packages.${system}) exiled-exchange-2;
       inherit (inputs.awww.packages.${system}) awww;
       zen = inputs.zen.packages.${system}.default;
-      osu = inputs.nix-gaming.packages.${system}.osu-lazer-tachyon-bin;
     in
     [
-      discord-canary
+      discord
       chromium
       zen
       zed-editor-fhs
@@ -39,12 +38,10 @@
       rustypaste-cli
       cryptomator
       moonlight-qt
-      jellyfin-rpc
       losslesscut-bin
       uxplay
       gale
       bolt-launcher
-      osu
       prismlauncher
       krita
       coppwr
@@ -62,6 +59,7 @@
       clonehero
       curseforge
       onlyoffice-desktopeditors
+      obsidian
     ];
   programs.ssh = {
     enable = true;

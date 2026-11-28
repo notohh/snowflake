@@ -11,7 +11,6 @@
   ];
 
   boot = {
-    kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-latest;
     kernelModules = [
       "kvm-amd"
       "ntsync"
@@ -41,7 +40,6 @@
       };
     };
     initrd = {
-      verbose = false;
       availableKernelModules = [
         "xhci_pci"
         "ahci"
@@ -73,9 +71,6 @@
     graphics = {
       enable = true;
       enable32Bit = true;
-      extraPackages = [
-        pkgs.low_latency_layer
-      ];
     };
   };
 
@@ -90,10 +85,6 @@
     };
     "/nas/restic" = {
       device = "192.168.1.199:/mnt/Sutoreji/nix-restic-data/tsuki";
-      fsType = "nfs";
-    };
-    "/nas/osu-backups" = {
-      device = "192.168.1.199:/mnt/Sutoreji/osu-backups";
       fsType = "nfs";
     };
   };
