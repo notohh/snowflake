@@ -82,7 +82,7 @@
           sh = "streamcontroller -b";
         }
         {
-          sh = "noctalia-shell";
+          sh = "noctalia";
         }
       ];
 
@@ -110,7 +110,12 @@
       };
     };
     gestures = {
-      hot-corners.enable = false;
+      hot-corners = {
+        bottom-left = false;
+        bottom-right = false;
+        top-left = false;
+        top-right = false;
+      };
     };
     hotkey-overlay = {
       skip-at-startup = true;
@@ -120,7 +125,7 @@
     ### binds
     binds =
       let
-        noctalia-pkg = config.programs.noctalia-shell.package;
+        noctalia-pkg = config.programs.noctalia.package;
         inherit (config.lib.niri.actions)
           spawn
           spawn-sh
@@ -171,7 +176,7 @@
           with pkgs;
           with lib;
           spawn-sh ''${getExe grim} -g "$(${getExe slurp})" - | ${getExe satty} -f - --fullscreen --output-filename ~/Pictures/screenshots/$(date '+%Y%m%d-%H:%M:%S').png'';
-        "Mod+R".action = spawn-sh "${lib.getExe noctalia-pkg} ipc call launcher toggle";
+        "Mod+R".action = spawn-sh "${lib.getExe noctalia-pkg} msg panel-toggle launcher";
       };
     ### window rules
     window-rules = [
@@ -259,10 +264,6 @@
         open-floating = true;
         opacity = 0.5;
         draw-border-with-background = false;
-      }
-      {
-        matches = [ { app-id = "wowb.exe"; } ];
-        open-on-output = "DP-1";
       }
       {
         geometry-corner-radius =
