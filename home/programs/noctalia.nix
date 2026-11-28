@@ -2,142 +2,111 @@
 {
   imports = [ inputs.noctalia.homeModules.default ];
 
-  programs.noctalia-shell = {
+  programs.noctalia = {
     enable = true;
-    plugins = {
-      sources = [
-        {
-          enabled = true;
-          name = "Official Noctalia Plugins";
-          url = "https://github.com/noctalia-dev/noctalia-plugins";
-        }
-      ];
-      states = {
-        weather-indicator = {
-          enabled = true;
-          sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
-        };
-        tailscale = {
-          enabled = true;
-          sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
-        };
-        catwalk = {
-          enabled = true;
-          sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
-        };
-      };
-    };
     settings = {
-      wallpaper.enabled = false;
-      general = {
-        avatarImage = "/home/notoh/dev/assets/pfps/mahoyo/alice-cropped-1.png";
-      };
-      location = {
-        monthBeforeDay = true;
-        name = "New York";
-      };
-      colorSchemes = {
-        darkMode = true;
-        predefinedScheme = "Monochrome";
-      };
-      notifications = {
-        enabled = true;
-        monitors = [ "DP-1" ];
-      };
-      dock.enabled = false;
       bar = {
-        density = "spacious";
-        barType = "simple";
-        position = "top";
-        showOutline = false;
-        showCapsule = true;
-        monitors = "DP-1";
-        backgroundOpacity = 1;
-        widgets = {
-          left = [
-            {
-              id = "ControlCenter";
-              useDistroLogo = true;
-            }
-            {
-              id = "Spacer";
-            }
-            {
-              id = "Workspace";
-              hideUnoccupied = false;
-              labelMode = "none";
-            }
-            {
-              id = "ActiveWindow";
-              maxWidth = 200;
-              colorizeIcons = true;
-            }
+        order = [ "main" ];
+        default = {
+          monitor = {
+            middle = {
+              match = "DP-1";
+              enabled = true;
+            };
+            top = {
+              match = "DP-2";
+              enabled = false;
+            };
+            left = {
+              match = "DP-3";
+              enabled = false;
+            };
+            right = {
+              match = "HDMI-A-1";
+              enabled = false;
+            };
+          };
+          position = "top";
+          background_opacity = 1.0;
+          thickness = 38;
+          margin_ends = 0;
+          start = [
+            "control-center"
+            "workspaces"
           ];
           center = [
-            {
-              id = "plugin:catwalk";
-            }
-            {
-              id = "MediaMini";
-              hideWhenIdle = false;
-              maxWidth = 300;
-              useFixedWidth = true;
-              showVisualizer = true;
-              visualizerType = "wave";
-              showAlbumArt = true;
-              showProgressRing = true;
-              scrollingMode = "always";
-            }
+            "media"
           ];
-          right = [
-            {
-              id = "plugin:tailscale";
-            }
-            {
-              id = "plugin:weather-indicator";
-            }
-            {
-              id = "Clock";
-              formatHorizontal = "HH:mm";
-              formatVertical = "HH mm";
-              useMonospacedFont = true;
-              usePrimaryColor = true;
-            }
-            {
-              id = "NotificationHistory";
-            }
-            {
-              id = "Tray";
-            }
+          end = [
+            "weather"
+            "clock"
+            "notifications"
+            "tray"
           ];
         };
       };
-      controlCenter = {
-        position = "close_to_bar_button";
-        diskPath = "/";
-        cards = [
-          {
-            enabled = true;
-            id = "profile-card";
-          }
-          {
-            enabled = true;
-            id = "audio-card";
-          }
-          {
-            enabled = false;
-            id = "brightness-card";
-          }
-          {
-            enabled = true;
-            id = "weather-card";
-          }
-          {
-            enabled = true;
-            id = "media-sysmon-card";
-          }
-        ];
+      wallpaper = {
+        enabled = false;
       };
+      shell = {
+        avatar_path = "/home/notoh/dev/assets/pfps/mahoyo/alice-cropped-1.png";
+      };
+      location = {
+        auto_locate = false;
+        address = "New York";
+      };
+      theme = {
+        mode = "dark";
+        source = "community";
+        community_palette = "Kitten";
+      };
+      notification = {
+        enable_daemon = true;
+        monitors = [ "DP-1" ];
+        position = "top_right";
+        show_actions = true;
+        show_app_name = true;
+      };
+      osd = {
+        position = "top_right";
+        monitors = [ "DP-1" ];
+        scale = 1.1;
+        kinds = {
+          volume = false;
+          lock_keys = false;
+        };
+      };
+      dock = {
+        enabled = false;
+      };
+      widget = {
+        tray = {
+          drawer = true;
+        };
+        workspaces = {
+          hide_when_empty = false;
+          show_labels = false;
+        };
+        active_window = {
+          max_length = 200;
+        };
+        media = {
+          hide_when_idle = false;
+          max_length = 300;
+          title_scroll = "always";
+          hide_album_art = false;
+          art_size = 24;
+          rotate_album_art = true;
+        };
+        clock = {
+          format = "{:%H:%M}";
+          vertical_format = "{:%H\n%M}";
+        };
+        control-center = {
+          custom_image = "/home/notoh/Pictures/icons/nixos.png";
+        };
+      };
+
     };
   };
 }
