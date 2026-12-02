@@ -51,7 +51,7 @@
 
 ## :busts_in_silhouette: Credit
 
-#### people who've inspired me to dive into nix, and i've stolen stuff from (you guys are awesome!)
+### people who've inspired me to dive into nix, and i've stolen stuff from (you guys are awesome!)
 
 - [fufexan](https://github.com/fufexan) - a ton of home manager, hyprland stuff, and some gh workflows
 - [Misterio77](https://github.com/Misterio77) - flake, and some other boilerplate
@@ -61,5 +61,5 @@
 - [MatthewCroughan](https://github.com/MatthewCroughan) - traefik config used as reference
 - [seqizz](https://github.com/seqizz/nixos-config/blob/3ee51f406a8c7aa3afde9cdee97a43641b2ed2ef/modules/server/rustypaste.nix) - rustypaste config
 - [Yavko](https://github.com/yavko) - ironbar config used as reference
-- [hlissner](https://github.com/hlissner) - [security.nix](modules/security.nix)
+- [hlissner](https://github.com/hlissner) - [security.nix](hosts/common/security.nix)
 - [noc](https://git.flake.sh/noc) - networking diagram + a ton of other stuff

@@ -1,22 +1,22 @@
 set shell := ["nu", "-c"]
 
 default:
-  @just --list\
+    @just --list\
 
 up:
-  nix flake update
+    nix flake update
 
 upp input:
-  nix flake update {{input}}
+    nix flake update {{ input }}
 
 sw:
-  nh os switch .
+    nh os switch .
 
 bu:
-  nh os boot .
+    nh os boot .
 
 repl:
-  nix repl -f flake:nixpkgs
+    nix repl -f flake:nixpkgs
 
 vuln:
-	nix run github:nix-community/vulnix -- --system --json | nix run nixpkgs#jq '.[] .name'
+    nix run github:nix-community/vulnix -- --system --json | nix run nixpkgs#jq '.[] .name'

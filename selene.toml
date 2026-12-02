@@ -1,0 +1,4 @@
+std = "neovim"
+
+[lints]
+undefined_variable = "deny"
