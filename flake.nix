@@ -24,10 +24,8 @@
             shellHook = config.pre-commit.installationScript;
             packages = with pkgs; [
               sops
-              statix
               just
-              yaml-language-server
-              lua-language-server
+              ruff
               stylua
             ];
           };
@@ -49,25 +47,16 @@
       url = "github:0xc000022070/zen-browser-flake/beta";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    helix = {
-      url = "github:helix-editor/helix";
+    deploy-rs = {
+      url = "github:serokell/deploy-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nvf = {
+      url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    niri-package = {
-      url = "github:urayde/niri";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    niri = {
-      url = "github:epireyn/niri-flake";
-      inputs.niri-unstable.follows = "niri-package";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    deploy-rs = {
-      url = "github:serokell/deploy-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix.url = "github:Mic92/sops-nix";
@@ -85,5 +74,6 @@
     awakened-poe-flake.url = "git+https://git.flake.sh/notohh/awakened-poe-flake";
     awww.url = "git+https://codeberg.org/LGFae/awww";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    hyprland.url = "github:hyprwm/Hyprland";
   };
 }
