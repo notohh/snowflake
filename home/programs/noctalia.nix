@@ -27,9 +27,10 @@
             };
           };
           position = "top";
-          background_opacity = 1.0;
+          background_opacity = 0.3;
           thickness = 38;
           margin_ends = 0;
+          scale = 1.20;
           start = [
             "control-center"
             "workspaces"
@@ -58,7 +59,8 @@
       theme = {
         mode = "dark";
         source = "community";
-        community_palette = "Kitten";
+        community_palette = "One Dark";
+        pure_black_dark = false;
       };
       notification = {
         enable_daemon = true;

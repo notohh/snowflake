@@ -27,6 +27,7 @@ alias receive = croc --relay "100.104.42.96:9009"
 alias ps = procs
 alias ts = tspin
 alias generate-topology = nix build ".#topology.x86_64-linux.config.output"
+alias nv = nvim .
 nitch
 
 $env.config = {
