@@ -7,7 +7,6 @@
   imports = [
     ./stylix.nix
     ../../services
-    ../../wayland/niri
     ../../programs/noctalia.nix
     ../../programs/terminal/zellij
     ../../programs/terminal/ghostty.nix
@@ -24,12 +23,12 @@
       inherit (inputs.awakened-poe-flake.packages.${system}) exiled-exchange-2;
       inherit (inputs.awww.packages.${system}) awww;
       zen = inputs.zen.packages.${system}.default;
+      bibata-hyprcursor = inputs.self.packages.${system}.bibata-hyprcursor;
     in
     [
       discord
       chromium
       zen
-      zed-editor-fhs
       signal-desktop
       pwvucontrol
       anki-bin
@@ -60,6 +59,7 @@
       curseforge
       onlyoffice-desktopeditors
       obsidian
+      bibata-hyprcursor
     ];
   programs.ssh = {
     enable = true;

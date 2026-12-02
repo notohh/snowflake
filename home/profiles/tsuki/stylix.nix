@@ -1,24 +1,16 @@
 { inputs, pkgs, ... }:
 {
   imports = [ inputs.stylix.homeModules.stylix ];
-  home.pointerCursor = {
-    enable = true;
-    name = "phinger-cursors-light";
-    package = pkgs.phinger-cursors;
-    size = 16;
-    gtk.enable = true;
-    x11.enable = true;
-  };
   stylix = {
     enable = true;
     autoEnable = false;
     polarity = "dark";
     enableReleaseChecks = false;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/black-metal-dark-funeral.yaml";
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/onedark.yaml";
     fonts = {
       monospace = {
-        name = "Maple Mono NF";
-        package = pkgs.maple-mono.NF;
+        name = "Agave Nerd Font Mono";
+        package = pkgs.nerd-fonts.agave;
       };
       serif = {
         name = "Noto Serif";
@@ -36,7 +28,7 @@
         applications = 12;
         desktop = 12;
         popups = 12;
-        terminal = 12;
+        terminal = 15;
       };
     };
     opacity = {
