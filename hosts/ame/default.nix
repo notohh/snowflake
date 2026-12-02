@@ -18,10 +18,6 @@ _: {
       alsa.support32Bit = true;
       pulse.enable = true;
     };
-    scx = {
-      enable = true;
-      scheduler = "scx_lavd";
-    };
     xserver = {
       enable = true;
       xkb = {
