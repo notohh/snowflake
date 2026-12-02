@@ -5,7 +5,7 @@
 
   imports = [
     inputs.nix-index-database.homeModules.nix-index
-    ./programs/editors/helix
+    ./programs/terminal/neovim
     ./programs/terminal/lazygit
     ./programs/terminal/nushell
     ./programs/terminal/yazi
