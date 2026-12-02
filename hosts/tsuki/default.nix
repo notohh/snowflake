@@ -11,6 +11,7 @@
     ./networking.nix
     ./gaming.nix
     ./topology.nix
+    ./hyprland
     ../common
     ../common/fonts.nix
     ../../home/wayland

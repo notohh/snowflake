@@ -5,7 +5,7 @@
     enable = true;
     settings = rec {
       initial_session = {
-        command = "${lib.getExe pkgs.tuigreet} --time --cmd niri-session";
+        command = "${lib.getExe pkgs.tuigreet} --time --cmd start-hyprland";
         user = "greeter";
         vt = 1;
       };
