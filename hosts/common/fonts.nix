@@ -5,11 +5,10 @@
     fontDir.enable = true;
     packages = with pkgs; [
       corefonts
-      nerd-fonts.jetbrains-mono
       noto-fonts
       noto-fonts-cjk-sans
       twitter-color-emoji
-      maple-mono.NF
+      nerd-fonts.agave
     ];
 
     fontconfig = {
@@ -17,7 +16,7 @@
       allowBitmaps = true;
       defaultFonts = {
         monospace = [
-          "Maple Mono NF"
+          "Agave Nerd Font Mono"
           "Twitter Color Emoji"
         ];
         serif = [
