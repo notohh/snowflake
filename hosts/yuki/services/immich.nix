@@ -10,9 +10,9 @@ _: {
     redis = {
       enable = true;
     };
-    database = {
-      createDB = true;
-    };
+    # database = {
+    #   createDB = true;
+    # };
     settings = {
       server = {
         externalDomain = "https://immich.flake.sh";

@@ -6,7 +6,7 @@ _: {
     ./jellyfin.nix
     ./wallos.nix
     ./anki-sync-server.nix
-    ./immich.nix
+    # ./immich.nix
     ./stash.nix
     ./beszel-hub.nix
   ];
