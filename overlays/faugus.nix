@@ -2,7 +2,7 @@ _: {
   flake.overlays.faugus-launcher = _: prev: {
     faugus-launcher = prev.faugus-launcher.overrideAttrs (
       let
-        version = "2.4.4";
+        version = "2.5.6";
       in
       {
         src = prev.fetchFromGitHub {
@@ -10,7 +10,7 @@ _: {
           owner = "Faugus";
           repo = "faugus-launcher";
           rev = version;
-          hash = "sha256-zyYNBMxm1VC46OWHHgu7ef+uJsZSjNZ42zFnfeLrFvA=";
+          hash = "sha256-n3NY9SVSLCLfWBsgF+WChPq+tUFiFD0n0loPiEzBmLQ=";
         };
       }
     );
