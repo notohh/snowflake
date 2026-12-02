@@ -1,14 +1,18 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [ ../services/greetd.nix ];
   environment = {
     systemPackages = with pkgs; [
       glib
       wl-clipboard-rs
+      hyprpicker
+      hyprpolkitagent
+      grim
+      slurp
     ];
     sessionVariables = {
-      XDG_CURRENT_DESKTOP = "niri";
-      XDG_SESSION_DESKTOP = "niri";
+      XDG_CURRENT_DESKTOP = "hyprland";
+      XDG_SESSION_DESKTOP = "hyprland";
       XDG_SESSION_TYPE = "wayland";
       __GL_GSYNC_ALLOWED = "0";
       __GL_VRR_ALLOWED = "0";
@@ -20,29 +24,19 @@
       MOZ_ENABLE_WAYLAND = "1";
       XCURSOR_SIZE = "24";
       NIXOS_OZONE_WL = "1";
-      EDITOR = "hx";
+      EDITOR = "nvim";
       TERMINAL = "ghostty";
     };
   };
-
   services.dbus.enable = true;
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-      xdg-desktop-portal-gnome
+      inputs.hyprland.packages.${system}.xdg-desktop-portal-hyprland
     ];
     config = {
       common = {
-        default = [ "gtk" ];
-      };
-      niri = {
-        default = [
-          "gtk"
-          "gnome"
-        ];
-        "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
-        "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+        default = [ "*" ];
       };
     };
   };
